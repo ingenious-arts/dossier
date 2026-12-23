@@ -258,7 +258,10 @@ function zetSheet(openen) {
 function tekenAlles() { tekenLaag(); tekenPersonen(); tekenVerklaringen(); tekenKort(); tekenActies(); }
 
 function kleur(p) { return p === huidig.z.slachtoffer ? '#111' : D.personen[p].kleur; }
-function letter(p) { return p === huidig.z.slachtoffer ? '✝' : D.personen[p].letter; }
+// Slachtoffer: zwart bolletje met een getekend wit kruis (geen kruisteken als letter: iPhones maken daar een paarse emoji van).
+const KRUIS = '<svg class="kruis" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5v17M6 9h12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>';
+const kruisPad = (cx, cy, s) => `<path d="M${cx} ${cy - 8.5 * s}v${17 * s}M${cx - 6 * s} ${cy - 3 * s}h${12 * s}" fill="none" stroke="#fff" stroke-width="${3.4 * s}" stroke-linecap="round"/>`;
+function letter(p) { return p === huidig.z.slachtoffer ? KRUIS : D.personen[p].letter; }
 
 function conflicten() {
   // alleen gebruikt bij 'Veel hulp': welke personen botsen met een regel of hint?
@@ -313,7 +316,8 @@ function tekenLaag() {
     const gekozen = huidig.gereedschap === p && !toonOplossing;
     const rand = slecht.has(p) ? '#e3120b' : (gekozen ? 'var(--inkt)' : '#fff');
     o.push(`<circle cx="${cx}" cy="${cy}" r="31" fill="${kleur(p)}" stroke="${rand}" stroke-width="${gekozen || slecht.has(p) ? 8 : 4.5}"/>`
-      + `<text x="${cx}" y="${cy + 14}" font-size="40" font-weight="800" fill="#fff" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">${letter(p)}</text>`);
+      + (p === huidig.z.slachtoffer ? kruisPad(cx, cy, 2.3)
+        : `<text x="${cx}" y="${cy + 14}" font-size="40" font-weight="800" fill="#fff" text-anchor="middle" font-family="Helvetica, Arial, sans-serif">${letter(p)}</text>`));
     if (st.vast.includes(p) && !toonOplossing) o.push(`<circle cx="${cx + 24}" cy="${cy - 24}" r="12" fill="#d39b1c" stroke="#fff" stroke-width="3"/><text x="${cx + 24}" y="${cy - 18.5}" font-size="16" font-weight="800" fill="#fff" text-anchor="middle">★</text>`);
   }
   $('#laag').innerHTML = o.join('');
@@ -573,10 +577,11 @@ function demoPersoon(l, naam, kl, extra = '') {
 function miniKaart() {
   // 3x3 voorbeeld: één per rij en kolom
   const T = 44, cel = (r, c, inhoud = '') => `<rect x="${c * T}" y="${r * T}" width="${T}" height="${T}" fill="#f1e4c8" stroke="#bfae8f"/>${inhoud}`;
-  const bol = (r, c, kl, l) => `<circle cx="${c * T + 22}" cy="${r * T + 22}" r="16" fill="${kl}" stroke="#fff" stroke-width="2.5"/><text x="${c * T + 22}" y="${r * T + 29}" font-size="18" font-weight="800" fill="#fff" text-anchor="middle" font-family="Helvetica">${l}</text>`;
+  const bol = (r, c, kl, l) => `<circle cx="${c * T + 22}" cy="${r * T + 22}" r="16" fill="${kl}" stroke="#fff" stroke-width="2.5"/>` + (l === '+' ? kruisPad(c * T + 22, r * T + 22, 1)
+    : `<text x="${c * T + 22}" y="${r * T + 29}" font-size="18" font-weight="800" fill="#fff" text-anchor="middle" font-family="Helvetica">${l}</text>`);
   let s = '';
   for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) s += cel(r, c);
-  s += bol(0, 1, '#111', '✝') + bol(1, 2, '#3d7bd8', 'G') + bol(2, 0, '#e07a5f', 'S');
+  s += bol(0, 1, '#111', '+') + bol(1, 2, '#3d7bd8', 'G') + bol(2, 0, '#e07a5f', 'S');
   return `<svg viewBox="-2 -2 136 136" width="150" height="150">${s}<rect x="0" y="0" width="132" height="132" fill="none" stroke="#2f2a25" stroke-width="4"/></svg>`;
 }
 function toonUitleg() {
@@ -599,7 +604,7 @@ function toonUitleg() {
      <li>Objecten met <b>voetstapjes</b> in de legenda (stoel, bank, bed, zwembad) zijn ook een plek: zitten, liggen of zwemmen.</li>
      <li>Objecten zonder voetstapjes (kast, tafel, plant) zijn géén plek.</li>
      <li>Lijnen zijn muren of heggen. Plankjes, vlaggetjes en bloemetjes zijn alleen sfeer.</li></ul>`,
-    `<div class="beeld"><div class="demo-balk">${demoPersoon('✝', 'Romy', '#111', 'gekozen')}${demoPersoon('S', 'Sjoerd', '#e07a5f')}${demoPersoon('G', 'Guus', '#3d7bd8')}<span class="persoon weg"><span class="bol">✕</span><span class="naam">Kruisje</span></span></div></div>
+    `<div class="beeld"><div class="demo-balk">${demoPersoon(KRUIS, 'Romy', '#111', 'gekozen')}${demoPersoon('S', 'Sjoerd', '#e07a5f')}${demoPersoon('G', 'Guus', '#3d7bd8')}<span class="persoon weg"><span class="bol">✕</span><span class="naam">Kruisje</span></span></div></div>
      <h2>Iemand neerzetten</h2>
      <ul><li>Tik in de <b>balk onder de legenda</b> op een persoon.</li>
      <li>Tik daarna op een <b>tegel</b> op de kaart. Nog een keer tikken haalt de persoon weg.</li>

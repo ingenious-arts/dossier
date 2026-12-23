@@ -99,6 +99,7 @@ h1, h2, h3 { font-family: var(--kop); margin: 0; }
 .persoon.gekozen .bol { box-shadow: 0 0 0 3px var(--papier), 0 0 0 5.5px var(--inkt); }
 .persoon.geplaatst .bol::after { content: "✓"; position: absolute; right: -6px; bottom: -4px; width: 16px; height: 16px; border-radius: 50%;
   background: var(--groen); color: #fff; font-size: 10px; display: grid; place-items: center; border: 1.5px solid var(--papier); }
+.bol .kruis { width: 58%; height: 58%; display: block; }
 .persoon.weg .bol { background: var(--papier) !important; color: var(--inkt); border: 2px dashed var(--zacht); font-size: 18px; }
 
 .sheet-ruimte { flex: none; height: var(--peek); }

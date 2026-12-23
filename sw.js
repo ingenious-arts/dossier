@@ -1,5 +1,5 @@
 // Offline-cache: alle bestanden van de app worden bij de eerste keer bewaard.
-const VERSIE = 'dossier-v2';
+const VERSIE = 'dossier-v3';
 const BESTANDEN = ['./', 'index.html', 'app.css', 'app.js', 'data.js', 'manifest.webmanifest',
   'iconen/icoon.svg', 'iconen/icoon-192.png', 'iconen/icoon-512.png', 'iconen/apple-touch-icon.png'];
 
