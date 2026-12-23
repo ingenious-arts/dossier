@@ -203,7 +203,7 @@ function toonZaak(nr) {
   $('#laag').addEventListener('click', tikKaart);
   knijpZoom($('#scroll'));
   sheetBediening();
-  window.onresize = pasKaart;
+  window.onresize = () => { pasKaart(); pasNamen(); };
   pasKaart();
   tekenAlles();
   startKlok();
@@ -326,6 +326,16 @@ function tekenPersonen() {
   items.push(`<button class="persoon weg ${huidig.gereedschap === '✕' ? 'gekozen' : ''}" data-p="✕" aria-pressed="${huidig.gereedschap === '✕'}" aria-label="Kruisje: tegel wegstrepen"><span class="bol">✕</span><span class="naam">Kruisje</span></button>`);
   $('#personen').innerHTML = items.join('');
   $$('#personen .persoon').forEach(b => b.onclick = () => kies(b.dataset.p));
+  pasNamen();
+}
+// Volledige namen: maak de letters van alle namen even klein, zodat de langste past.
+function pasNamen() {
+  const namen = $$('#personen .naam');
+  if (!namen.length) return;
+  namen.forEach(n => n.style.fontSize = '');
+  let f = 1;
+  namen.forEach(n => { const w = n.parentElement.clientWidth - 2; if (n.scrollWidth > w) f = Math.min(f, w / n.scrollWidth); });
+  if (f < 1) { const px = Math.max(7.5, Math.floor(10.5 * f * 10) / 10); namen.forEach(n => n.style.fontSize = px + 'px'); }
 }
 function kies(p) {
   if (huidig.st.opgelost) return;
