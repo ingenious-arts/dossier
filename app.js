@@ -9,7 +9,7 @@ const MAX_TIPS = 3;
 
 /* ---------------- opslag ---------------- */
 const SLEUTEL = 'dossier-marts-v1';
-const STANDAARD = {wegstrepen: true, veelHulp: false, geluid: false, trillen: true, timer: true, thema: 'auto'};
+const STANDAARD = {wegstrepen: false, veelHulp: false, geluid: false, trillen: true, timer: true, thema: 'auto'};
 let S = laad();
 function laad() {
   try {
@@ -609,7 +609,8 @@ function toonUitleg() {
      <ul><li>Tik in de <b>balk onder de legenda</b> op een persoon.</li>
      <li>Tik daarna op een <b>tegel</b> op de kaart. Nog een keer tikken haalt de persoon weg.</li>
      <li>Met <b>✕ Kruisje</b> markeer je tegels waar niemand kan zijn.</li>
-     <li>Rij en kolom van iemand die staat worden vanzelf grijs. <b>↶</b> maakt je laatste stap ongedaan.</li>
+     <li><b>↶</b> maakt je laatste stap ongedaan.</li>
+     <li>Wil je hulp? Bij <b>Instellingen</b> kun je rij en kolom van iemand die staat vanzelf grijs laten worden.</li>
      <li>Knijp of tik op <b>+</b> om in te zoomen.</li></ul>`,
     `<div class="beeld" style="font-size:44px">📋</div>
      <h2>Verklaringen</h2>
