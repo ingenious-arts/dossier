@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#9b1c1c">
+<meta name="theme-color" content="#f3ecdc">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -16,6 +16,15 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
+<!-- gedeelde tekendefinities: vloeren en verlopen komen uit data.js, de inktrand van het stempel staat hier -->
+<svg id="defs" class="onzichtbaar" aria-hidden="true" focusable="false"></svg>
+<svg class="onzichtbaar" aria-hidden="true" focusable="false"><defs>
+  <filter id="f-inkt" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency=".09 .11" numOctaves="3" seed="7" result="r"/>
+    <feColorMatrix in="r" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -6 4.5" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in"/>
+  </filter>
+</defs></svg>
 <div id="app"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="modal" class="modal" hidden></div>

@@ -1,5 +1,5 @@
 // Offline-cache. Eerst het netwerk (dus altijd de nieuwste versie), zonder internet de bewaarde kopie.
-const VERSIE = 'dossier-v5';
+const VERSIE = 'dossier-v6';
 const BESTANDEN = ['./', 'index.html', 'app.css', 'app.js', 'data.js', 'manifest.webmanifest',
   'iconen/icoon.svg', 'iconen/icoon-192.png', 'iconen/icoon-512.png', 'iconen/apple-touch-icon.png'];
 
