@@ -698,5 +698,9 @@ function toonInstellingen() {
 zetThema();
 toon();
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
-  navigator.serviceWorker.register('sw.js').catch(() => { /* offline niet beschikbaar */ });
+  // Nieuwe versie actief? Dan één keer herladen, zodat je meteen de nieuwste app ziet.
+  const hadOud = !!navigator.serviceWorker.controller;
+  let herladen = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadOud && !herladen) { herladen = true; location.reload(); } });
+  navigator.serviceWorker.register('sw.js', {updateViaCache: 'none'}).then(r => r.update()).catch(() => { /* offline niet beschikbaar */ });
 }
