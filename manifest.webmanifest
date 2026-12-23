@@ -1,0 +1,17 @@
+{
+  "name": "Dossier M. Arts",
+  "short_name": "Dossier",
+  "description": "Murdoku-zaken voor rechercheur Arts",
+  "lang": "nl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f0e2",
+  "theme_color": "#9b1c1c",
+  "icons": [
+    {"src": "iconen/icoon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "iconen/icoon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "iconen/icoon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
